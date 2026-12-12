@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0b0913">
+  <meta name="description" content="VOXORA AI Voice Studio — turn your text into expressive speech.">
+  <title>VOXORA — AI Voice Studio</title>
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="/" aria-label="VOXORA home"><span class="brand-mark">V</span><span>VOXORA<small>AI VOICE STUDIO</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="nav">
+        <a class="nav-item active" href="#studio"><span>◈</span> Voice Studio</a>
+        <a class="nav-item" href="#library"><span>▤</span> Voice Library</a>
+        <a class="nav-item" href="#history"><span>◷</span> History <b id="history-count">0</b></a>
+      </nav>
+      <div class="side-label tools-label">YOUR TOOLS</div>
+      <div class="tool-note"><span class="tiny-orb"></span><div><strong>Multilingual voices</strong><small>Bangla · English · Hindi</small></div></div>
+      <div class="sidebar-bottom"><div class="plan-card"><span class="plan-icon">✦</span><strong>Studio workspace</strong><p>Preview with your device voice or connect an AI provider for MP3 generation.</p><a href="#setup">Setup guide ↗</a></div><div class="profile"><div class="avatar">V</div><div><strong>Guest workspace</strong><small>Saved on this device</small></div><span class="online-dot"></span></div></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar"><button class="icon-btn menu-btn" id="menu-btn" aria-label="Open menu">☰</button><div class="crumb">Workspace <span>/</span> <strong>Voice Studio</strong></div><div class="top-actions"><span class="status-pill"><i></i><span id="provider-status">Browser preview ready</span></span><button class="avatar top-avatar" aria-label="Guest profile">V</button></div></header>
+      <section class="content" id="studio">
+        <div class="welcome-row"><div><div class="eyebrow"><span class="spark">✦</span> YOUR PERSONAL VOICE WORKSPACE</div><h1>Give your words<br><em>a voice.</em></h1><p class="intro">Create natural-sounding speech in a few clicks. Write, tune, preview and export.</p></div><div class="hero-orb" aria-hidden="true"><div class="orb-ring"></div><div class="orb-core">V<span>✦</span></div><div class="sound-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+
+        <div class="studio-grid">
+          <section class="panel editor-panel">
+            <div class="panel-heading"><div><span class="step">01</span><h2>Text to speech</h2></div><span class="live-tag"><i></i> STUDIO</span></div>
+            <label class="field-label" for="script">YOUR SCRIPT <span>Write or paste your text</span></label>
+            <textarea id="script" maxlength="5000" placeholder="Type something wonderful...&#10;&#10;Your words will come to life here." spellcheck="true"></textarea>
+            <div class="text-meta"><span id="char-count">0 / 5,000 characters</span><span id="word-count">0 words</span></div>
+            <div class="field-row"><div class="field"><label class="field-label" for="language">LANGUAGE</label><select id="language"><option value="bn-BD">বাংলা (Bangladesh)</option><option value="en-US">English (US)</option><option value="en-GB">English (UK)</option><option value="hi-IN">हिन्दी (Hindi)</option></select></div><div class="field"><label class="field-label" for="voice-type">VOICE STYLE</label><select id="voice-type"><option value="female">Female voice</option><option value="male">Male voice</option><option value="deep">Deep narrator</option><option value="kids">Kids / playful</option><option value="old">Mature storyteller</option><option value="funny">Funny / cartoon</option></select></div></div>
+            <div class="field-row"><div class="field"><label class="field-label" for="voice-select">DEVICE VOICE</label><select id="voice-select"><option value="">Default available voice</option></select></div><div class="field"><label class="field-label" for="ai-voice">AI VOICE (OPTIONAL)</label><select id="ai-voice"><option value="">Connect provider to load voices</option></select></div></div>
+            <div class="controls">
+              <div class="control"><div class="control-head"><label for="speed">SPEED</label><output id="speed-value">1.0×</output></div><input id="speed" type="range" min="0.7" max="1.2" value="1" step="0.05"></div>
+              <div class="control"><div class="control-head"><label for="pitch">PITCH</label><output id="pitch-value">1.0</output></div><input id="pitch" type="range" min="0.5" max="1.8" value="1" step="0.1"></div>
+            </div>
+            <div class="action-row"><button class="btn btn-quiet" id="preview-btn"><span>▶</span> Preview voice</button><button class="btn btn-primary" id="generate-btn"><span>✦</span> Generate MP3 <b>↗</b></button></div>
+            <p class="microcopy" id="engine-note">Preview uses voices installed in your browser. MP3 export requires a connected AI voice provider.</p>
+            <div class="audio-result hidden" id="audio-result"><div class="audio-top"><span class="audio-icon">♫</span><div><strong>Audio generated</strong><small>MP3 · Ready to save</small></div><button class="btn btn-small" id="download-btn">↓ Download</button></div><audio id="audio-player" controls></audio></div>
+          </section>
+
+          <aside class="right-column">
+            <section class="panel settings-panel"><div class="panel-heading"><div><span class="step">02</span><h2>Voice settings</h2></div><span class="settings-symbol">⚙</span></div><div class="setting-line"><div><strong>Voice emotion</strong><small>Set the feeling of delivery</small></div><select id="emotion"><option value="neutral">Natural</option><option value="cheerful">Cheerful</option><option value="calm">Calm</option><option value="serious">Serious</option><option value="excited">Excited</option><option value="sad">Soft / sad</option></select></div><div class="setting-line"><div><strong>Voice clarity</strong><small>Browser preview uses standard clarity</small></div><span class="setting-value">HD ready</span></div><div class="setting-line"><div><strong>Output format</strong><small>Provider export format</small></div><span class="setting-value gold">MP3</span></div><div class="tip-box"><span>✧</span><p><strong>Pro tip</strong> Use punctuation and short paragraphs to make speech sound more natural.</p></div></section>
+            <section class="panel library-panel" id="library"><div class="panel-heading"><div><span class="step">03</span><h2>Voice library</h2></div><a class="text-link" href="#history">History ↗</a></div><div class="voice-list"><button class="voice-card selected" data-style="female"><span class="voice-avatar violet">♀</span><span><strong>Female voice</strong><small>Warm · Clear · Friendly</small></span><span class="play-mini">▶</span></button><button class="voice-card" data-style="male"><span class="voice-avatar blue">♂</span><span><strong>Male voice</strong><small>Natural · Confident</small></span><span class="play-mini">▶</span></button><button class="voice-card" data-style="deep"><span class="voice-avatar gold-bg">◉</span><span><strong>Deep narrator</strong><small>Rich · Cinematic</small></span><span class="play-mini">▶</span></button><button class="voice-card" data-style="kids"><span class="voice-avatar pink">✿</span><span><strong>Kids / playful</strong><small>Bright · Expressive</small></span><span class="play-mini">▶</span></button><button class="voice-card" data-style="old"><span class="voice-avatar green">❋</span><span><strong>Mature storyteller</strong><small>Gentle · Thoughtful</small></span><span class="play-mini">▶</span></button><button class="voice-card" data-style="funny"><span class="voice-avatar orange">☺</span><span><strong>Funny / cartoon</strong><small>Playful · Animated</small></span><span class="play-mini">▶</span></button></div></section>
+          </aside>
+        </div>
+
+        <section class="panel history-panel" id="history"><div class="panel-heading"><div><span class="step">04</span><h2>Recent projects</h2></div><button class="text-link" id="clear-history">Clear history</button></div><div id="history-list" class="history-list"><div class="empty-state"><span>◷</span><strong>Your workspace is waiting</strong><small>Preview or generate a voice to see it here.</small></div></div></section>
+        <section class="setup-strip" id="setup"><div class="setup-icon">✦</div><div><strong>Want real AI voices and MP3 exports?</strong><p>Add your provider API key to the private server environment. Never paste secret keys into the browser.</p></div><a href="/README.md" target="_blank" rel="noreferrer">Read setup guide ↗</a></section>
+        <footer><span>© 2026 VOXORA STUDIO</span><span>Made for words that matter <b>✦</b></span></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

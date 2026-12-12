@@ -1,0 +1,10 @@
+{
+  "name": "VOXORA AI Voice Studio",
+  "short_name": "VOXORA",
+  "description": "Your personal multilingual voice workspace",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b0913",
+  "theme_color": "#0b0913",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
